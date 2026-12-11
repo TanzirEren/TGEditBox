@@ -1,0 +1,10 @@
+<resources>
+    <color name="bg">#120D0E</color>
+    <color name="surface">#1B1415</color>
+    <color name="shadow_light">#2B2123</color>
+    <color name="shadow_dark">#080505</color>
+    <color name="accent">#C0262F</color>
+    <color name="accent_dark">#8B1A22</color>
+    <color name="white">#F5F0F0</color>
+    <color name="dim">#A89A9B</color>
+</resources>

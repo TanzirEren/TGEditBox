@@ -1,0 +1,26 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="12dp">
+        <com.tg.edit.box.jxs.NeuLayout android:id="@+id/back" android:layout_width="wrap_content" android:layout_height="wrap_content" app:neuRadius="14dp" app:neuDepth="3dp">
+            <ImageView android:layout_width="38dp" android:layout_height="38dp" android:padding="9dp" android:src="@drawable/ic_back"/>
+        </com.tg.edit.box.jxs.NeuLayout>
+        <TextView android:id="@+id/title" style="@style/T.Body" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="12dp" android:singleLine="true" android:ellipsize="middle" android:textSize="13sp"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/image" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:visibility="gone"/>
+        <androidx.media3.ui.PlayerView android:id="@+id/player" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"/>
+        <LinearLayout android:id="@+id/wait" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical" android:gravity="center">
+            <ProgressBar android:id="@+id/pb" style="?android:attr/progressBarStyleHorizontal" android:layout_width="180dp" android:layout_height="wrap_content" android:progressTint="@color/accent" android:max="100"/>
+            <TextView android:id="@+id/pct" style="@style/T.Small" android:layout_marginTop="6dp" android:text="Loading preview..."/>
+        </LinearLayout>
+        <TextView android:id="@+id/nopreview" style="@style/T.Small" android:layout_gravity="center" android:text="No preview for this file type" android:visibility="gone"/>
+    </FrameLayout>
+    <com.tg.edit.box.jxs.NeuLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="6dp" app:neuRadius="20dp" app:neuDepth="4dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="10dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/info" style="@style/T.Body"/>
+                <TextView android:id="@+id/cap" style="@style/T.Small" android:maxLines="2" android:ellipsize="end"/>
+            </LinearLayout>
+            <TextView android:id="@+id/dl" style="@style/T.Btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="22dp" android:paddingEnd="22dp" android:text="Download" android:textColor="@color/white"/>
+        </LinearLayout>
+    </com.tg.edit.box.jxs.NeuLayout>
+</LinearLayout>

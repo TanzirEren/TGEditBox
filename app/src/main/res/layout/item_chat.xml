@@ -1,0 +1,9 @@
+<com.tg.edit.box.jxs.NeuLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp" app:neuRadius="16dp" app:neuDepth="4dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp">
+        <ImageView android:id="@+id/avatar" android:layout_width="42dp" android:layout_height="42dp" android:padding="9dp" android:src="@drawable/ic_chats" android:tint="@color/dim"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+            <TextView android:id="@+id/title" style="@style/T.Body" android:singleLine="true" android:ellipsize="end" android:textSize="13sp"/>
+            <TextView android:id="@+id/sub" style="@style/T.Small"/>
+        </LinearLayout>
+    </LinearLayout>
+</com.tg.edit.box.jxs.NeuLayout>

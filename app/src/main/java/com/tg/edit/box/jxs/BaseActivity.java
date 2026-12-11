@@ -1,0 +1,23 @@
+package com.tg.edit.box.jxs;
+
+import android.content.Intent;
+import android.net.Uri;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import java.util.function.Consumer;
+public class BaseActivity extends AppCompatActivity {
+    private Consumer<Uri> folderCb;
+    private final ActivityResultLauncher<Uri> folderLauncher =
+        registerForActivityResult(new ActivityResultContracts.OpenDocumentTree(), uri -> {
+            if (uri != null) {
+                getContentResolver().takePersistableUriPermission(uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                Prefs.setFolderUri(uri);
+                if (folderCb != null) folderCb.accept(uri);
+            }
+            folderCb = null;
+        });
+    /** Callback fires only if the user actually picks a folder. */
+    public void pickFolder(Consumer<Uri> cb) { folderCb = cb; folderLauncher.launch(null); }
+}

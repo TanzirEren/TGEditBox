@@ -1,0 +1,7 @@
+<resources>
+    <declare-styleable name="NeuLayout">
+        <attr name="neuRadius" format="dimension"/>
+        <attr name="neuDepth" format="dimension"/>
+        <attr name="neuColor" format="color"/>
+    </declare-styleable>
+</resources>
