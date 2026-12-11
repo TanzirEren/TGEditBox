@@ -53,10 +53,20 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle assembleRelease --no-daemon
+        run: |
+          for i in 1 2 3 4; do
+            gradle assembleRelease --no-daemon && exit 0
+            echo "Attempt $i failed, retrying in 45s..."; sleep 45
+          done
+          exit 1
       - name: Build debug APK (no secrets set)
         if: env.SIGNED != 'true'
-        run: gradle assembleDebug --no-daemon
+        run: |
+          for i in 1 2 3 4; do
+            gradle assembleDebug --no-daemon && exit 0
+            echo "Attempt $i failed, retrying in 45s..."; sleep 45
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: TG-EditBox-${{ env.SIGNED == 'true' && 'release-signed' || 'debug' }}
