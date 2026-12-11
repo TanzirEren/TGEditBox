@@ -26,6 +26,7 @@ public class TdManager {
     private volatile int state = S_INIT;
     private boolean waitParams;
     public volatile long myId;
+    public volatile String initError;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final List<AuthListener> auth = new CopyOnWriteArrayList<>();
     private final Map<Integer, List<FileListener>> files = new HashMap<>();
@@ -37,8 +38,13 @@ public class TdManager {
     public synchronized void start(Context c) {
         if (client != null) return;
         app = c.getApplicationContext();
-        try { Client.execute(new TdApi.SetLogVerbosityLevel(1)); } catch (Exception ignored) { }
-        client = Client.create(this::onUpdate, null, null);
+        try {
+            try { Client.execute(new TdApi.SetLogVerbosityLevel(1)); } catch (Exception ignored) { }
+            client = Client.create(this::onUpdate, null, null);
+        } catch (Throwable t) {
+            client = null;
+            initError = android.util.Log.getStackTraceString(t);
+        }
     }
 
     @SuppressWarnings({"rawtypes"})
