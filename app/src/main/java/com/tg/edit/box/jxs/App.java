@@ -6,6 +6,5 @@ public class App extends Application {
         super.onCreate();
         CrashLog.install(this);
         Prefs.init(this);
-        TdManager.get().start(this);
     }
 }

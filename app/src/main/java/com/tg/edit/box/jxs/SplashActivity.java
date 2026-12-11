@@ -23,6 +23,7 @@ public class SplashActivity extends AppCompatActivity implements TdManager.AuthL
         logo.setScaleX(.3f); logo.setScaleY(.3f); logo.setAlpha(0f);
         logo.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(700).setInterpolator(new OvershootInterpolator(1.6f)).start();
         Anim.popIn(t, 350); Anim.popIn(g, 520);
+        TdManager.get().start(getApplicationContext());
         TdManager.get().addAuth(this);
         String report = CrashLog.read(this);
         if (report == null) report = TdManager.get().initError;
