@@ -37,7 +37,7 @@ public class TdManager {
     public synchronized void start(Context c) {
         if (client != null) return;
         app = c.getApplicationContext();
-        Client.execute(new TdApi.SetLogVerbosityLevel(1));
+        try { Client.execute(new TdApi.SetLogVerbosityLevel(1)); } catch (Exception ignored) { }
         client = Client.create(this::onUpdate, null, null);
     }
 
