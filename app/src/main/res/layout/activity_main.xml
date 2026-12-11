@@ -4,15 +4,15 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
             <LinearLayout android:id="@+id/nav_chats" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="6dp">
                 <ImageView android:id="@+id/nav_chats_i" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_chats"/>
-                <TextView android:id="@+id/nav_chats_t" style="@style/T.Small" android:layout_marginTop="2dp" android:text="Channels"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/nav_chats_t" style="@style/T.Small" android:layout_marginTop="2dp" android:text="Channels"/>
             </LinearLayout>
             <LinearLayout android:id="@+id/nav_dl" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="6dp">
                 <ImageView android:id="@+id/nav_dl_i" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_download"/>
-                <TextView android:id="@+id/nav_dl_t" style="@style/T.Small" android:layout_marginTop="2dp" android:text="Downloads"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/nav_dl_t" style="@style/T.Small" android:layout_marginTop="2dp" android:text="Downloads"/>
             </LinearLayout>
             <LinearLayout android:id="@+id/nav_set" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="6dp">
                 <ImageView android:id="@+id/nav_set_i" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_settings"/>
-                <TextView android:id="@+id/nav_set_t" style="@style/T.Small" android:layout_marginTop="2dp" android:text="Settings"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/nav_set_t" style="@style/T.Small" android:layout_marginTop="2dp" android:text="Settings"/>
             </LinearLayout>
         </LinearLayout>
     </com.tg.edit.box.jxs.NeuLayout>
