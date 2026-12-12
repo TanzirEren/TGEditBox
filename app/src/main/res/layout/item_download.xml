@@ -1,7 +1,11 @@
 <com.tg.edit.box.jxs.NeuLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp" app:neuRadius="16dp" app:neuDepth="4dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/name" style="@style/T.Body" android:singleLine="true" android:ellipsize="middle" android:textSize="12sp"/>
+        <TextView android:id="@+id/name" style="@style/T.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="middle" android:textSize="12sp"/>
         <ProgressBar android:id="@+id/pb" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:progressTint="@color/accent" android:max="100" android:layout_marginTop="6dp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/status" style="@style/T.Small" android:layout_marginTop="2dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="2dp">
+            <TextView android:id="@+id/status" style="@style/T.Small" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:singleLine="true" android:ellipsize="end"/>
+            <TextView android:id="@+id/act" style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="6dp" android:textColor="#E0565F" android:textSize="11sp"/>
+            <TextView android:id="@+id/cancel" style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="6dp" android:text="\u2715" android:textColor="@color/white" android:textSize="12sp"/>
+        </LinearLayout>
     </LinearLayout>
 </com.tg.edit.box.jxs.NeuLayout>

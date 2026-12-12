@@ -1,16 +1,31 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="10dp">
         <com.tg.edit.box.jxs.NeuLayout android:id="@+id/back" android:layout_width="wrap_content" android:layout_height="wrap_content" app:neuRadius="14dp" app:neuDepth="3dp">
             <ImageView android:layout_width="38dp" android:layout_height="38dp" android:padding="9dp" android:src="@drawable/ic_back"/>
         </com.tg.edit.box.jxs.NeuLayout>
-        <TextView android:layout_height="wrap_content" android:id="@+id/title" style="@style/T.Title" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="12dp" android:singleLine="true" android:ellipsize="end"/>
+        <TextView android:id="@+id/title" style="@style/T.Title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:singleLine="true" android:ellipsize="end"/>
+        <com.tg.edit.box.jxs.NeuLayout android:id="@+id/btnSearch" android:layout_width="wrap_content" android:layout_height="wrap_content" app:neuRadius="14dp" app:neuDepth="3dp">
+            <ImageView android:layout_width="38dp" android:layout_height="38dp" android:padding="9dp" android:src="@drawable/ic_search"/>
+        </com.tg.edit.box.jxs.NeuLayout>
+        <com.tg.edit.box.jxs.NeuLayout android:id="@+id/btnSort" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2dp" app:neuRadius="14dp" app:neuDepth="3dp">
+            <TextView style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="38dp" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="Sort" android:textColor="@color/white"/>
+        </com.tg.edit.box.jxs.NeuLayout>
     </LinearLayout>
+    <EditText android:id="@+id/searchBox" style="@style/T.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginBottom="6dp" android:hint="Search name or caption, then press Enter" android:imeOptions="actionSearch" android:inputType="text" android:visibility="gone"/>
     <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:clipToPadding="false" android:paddingStart="8dp" android:paddingEnd="8dp">
         <LinearLayout android:id="@+id/cats" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal"/>
     </HorizontalScrollView>
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/grid" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:clipToPadding="false"/>
         <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center" android:indeterminateTint="@color/accent"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/empty" style="@style/T.Small" android:layout_gravity="center" android:text="Nothing here" android:visibility="gone"/>
+        <TextView android:id="@+id/empty" style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="Nothing here" android:visibility="gone"/>
     </FrameLayout>
+    <com.tg.edit.box.jxs.NeuLayout android:id="@+id/selBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4dp" android:visibility="gone" app:neuRadius="20dp" app:neuDepth="4dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="6dp">
+            <TextView android:id="@+id/selCount" style="@style/T.Body" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:textSize="12sp"/>
+            <TextView android:id="@+id/btnMenu" style="@style/T.Btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="9dp" android:textSize="11sp" android:text="Select \u25BE" android:textColor="@color/white"/>
+            <TextView android:id="@+id/btnDl" style="@style/T.Btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:padding="9dp" android:textSize="11sp" android:text="Download" android:textColor="@color/white"/>
+            <TextView android:id="@+id/btnClose" style="@style/T.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="10dp" android:text="\u2715"/>
+        </LinearLayout>
+    </com.tg.edit.box.jxs.NeuLayout>
 </LinearLayout>

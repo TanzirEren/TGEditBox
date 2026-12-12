@@ -17,51 +17,130 @@ import java.io.*;
 import java.util.*;
 import java.util.concurrent.*;
 
+/** Download queue: max N parallel downloads, pause / resume / retry / cancel. */
 public class DownloadStore {
+    public static final int S_DL = 0, S_SAVE = 1, S_DONE = 2, S_FAIL = 3, S_QUEUED = 4, S_PAUSED = 5;
+
     public static class Task {
-        public Asset item; public int progress, state; // 0 downloading, 1 saving, 2 done, 3 failed
+        public Asset item; public int progress, state, run;
         public String error = "", target = "";
+        public Uri tree;
     }
     public interface Listener { void onChanged(); }
+
     public static final List<Task> tasks = new ArrayList<>();
     private static final List<Listener> ls = new ArrayList<>();
     private static final ExecutorService io = Executors.newFixedThreadPool(3);
     private static final Handler main = new Handler(Looper.getMainLooper());
+    private static int active = 0;
+    private static Context appCtx;
+    private static Set<String> doneKeys;
 
     public static void add(Listener l) { ls.add(l); }
     public static void remove(Listener l) { ls.remove(l); }
     private static void changed() { for (Listener l : new ArrayList<>(ls)) l.onChanged(); }
 
-    /** tree == null means the default Download/TG EditBox folder. Main thread. */
-    public static void start(final Context ctx, Asset it, final Uri tree) {
-        final Context app = ctx.getApplicationContext();
-        final Task t = new Task();
-        t.item = it;
-        t.target = tree == null ? "Download/TG EditBox" : (DocumentFile.fromTreeUri(app, tree) != null ? DocumentFile.fromTreeUri(app, tree).getName() : "Custom folder");
-        tasks.add(0, t); changed();
-        TdManager.get().fetch(it.fileId, 32, new TdManager.FileListener() {
+    private static void ensureDone() { if (doneKeys == null) doneKeys = Prefs.done(); }
+    public static boolean isDone(Asset a) { ensureDone(); return doneKeys.contains(a.key()); }
+
+    /** Main thread. tree == null means the default Download/TG EditBox folder. */
+    public static void enqueue(Context ctx, List<Asset> items, Uri tree) {
+        appCtx = ctx.getApplicationContext();
+        String target = "Download/TG EditBox";
+        if (tree != null) {
+            DocumentFile d = DocumentFile.fromTreeUri(appCtx, tree);
+            target = d != null && d.getName() != null ? d.getName() : "Custom folder";
+        }
+        for (Asset it : items) {
+            boolean dup = false;
+            for (Task x : tasks)
+                if (x.item.fileId == it.fileId && (x.state == S_DL || x.state == S_QUEUED || x.state == S_SAVE || x.state == S_PAUSED)) dup = true;
+            if (dup) continue;
+            Task t = new Task();
+            t.item = it; t.tree = tree; t.target = target; t.state = S_QUEUED;
+            tasks.add(t);
+        }
+        changed();
+        pump();
+    }
+
+    public static void pumpNow() { pump(); }
+
+    private static void pump() {
+        for (Task t : new ArrayList<>(tasks)) {
+            if (active >= Math.max(1, Prefs.parallel())) break;
+            if (t.state == S_QUEUED) begin(t);
+        }
+    }
+
+    private static void release() { active = Math.max(0, active - 1); pump(); }
+
+    private static void begin(final Task t) {
+        active++;
+        t.state = S_DL; t.error = "";
+        final int run = ++t.run;
+        changed();
+        TdManager.get().fetch(t.item.fileId, 32, new TdManager.FileListener() {
             @Override public boolean onFile(TdApi.File f) {
+                if (t.run != run || t.state != S_DL) return true;
                 long total = Math.max(f.size, f.expectedSize);
                 if (total > 0) t.progress = (int) Math.min(100, f.local.downloadedSize * 100 / total);
-                if (f.local.isDownloadingCompleted && t.state == 0) {
-                    t.state = 1; t.progress = 100; changed();
+                if (f.local.isDownloadingCompleted) {
+                    t.state = S_SAVE; t.progress = 100;
+                    changed();
                     final String path = f.local.path;
-                    io.execute(() -> save(app, t, path, tree));
+                    io.execute(() -> save(t, path));
+                    release();
                     return true;
                 }
                 changed();
                 return false;
             }
-            @Override public void onError(String e) { t.state = 3; t.error = e; changed(); }
+            @Override public void onError(String e) {
+                if (t.run != run || t.state != S_DL) return;
+                t.state = S_FAIL; t.error = e;
+                changed();
+                release();
+            }
         });
     }
 
-    private static void save(Context c, final Task t, String path, Uri tree) {
+    // ---- controls ----
+    public static void pause(Task t) {
+        if (t.state == S_DL) {
+            t.state = S_PAUSED;
+            TdManager.get().send(new TdApi.CancelDownloadFile(t.item.fileId, false), null);
+            changed(); release();
+        } else if (t.state == S_QUEUED) { t.state = S_PAUSED; changed(); }
+    }
+    public static void resume(Task t) {
+        if (t.state == S_PAUSED || t.state == S_FAIL) { t.state = S_QUEUED; t.error = ""; changed(); pump(); }
+    }
+    public static void cancel(Task t) {
+        boolean wasActive = t.state == S_DL;
+        if (wasActive) {
+            t.state = S_PAUSED;
+            TdManager.get().send(new TdApi.CancelDownloadFile(t.item.fileId, false), null);
+        }
+        tasks.remove(t);
+        changed();
+        if (wasActive) release();
+    }
+    public static void pauseAll() { for (Task t : new ArrayList<>(tasks)) pause(t); }
+    public static void resumeAll() { for (Task t : new ArrayList<>(tasks)) resume(t); }
+    public static void clearFinished() {
+        for (Task t : new ArrayList<>(tasks)) if (t.state == S_DONE) tasks.remove(t);
+        changed();
+    }
+
+    // ---- saving ----
+    private static void save(final Task t, String path) {
+        Context c = appCtx;
         try {
             String name = t.item.name.replace('/', '_');
             String mime = mime(name);
-            if (tree != null) {
-                DocumentFile dir = DocumentFile.fromTreeUri(c, tree);
+            if (t.tree != null) {
+                DocumentFile dir = DocumentFile.fromTreeUri(c, t.tree);
                 if (dir == null || !dir.canWrite()) throw new IOException("Folder not writable");
                 DocumentFile out = dir.createFile(mime, name);
                 if (out == null) throw new IOException("Cannot create file");
@@ -84,9 +163,15 @@ public class DownloadStore {
                 copy(new FileOutputStream(out), path);
                 MediaScannerConnection.scanFile(c, new String[]{out.getAbsolutePath()}, null, null);
             }
-            main.post(() -> { t.state = 2; changed(); });
+            main.post(() -> {
+                t.state = S_DONE;
+                ensureDone();
+                doneKeys.add(t.item.key());
+                Prefs.setDone(doneKeys);
+                changed();
+            });
         } catch (final Exception e) {
-            main.post(() -> { t.state = 3; t.error = String.valueOf(e.getMessage()); changed(); });
+            main.post(() -> { t.state = S_FAIL; t.error = String.valueOf(e.getMessage()); changed(); });
         }
     }
 

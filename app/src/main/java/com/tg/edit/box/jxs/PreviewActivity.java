@@ -12,6 +12,7 @@ import androidx.media3.ui.PlayerView;
 import com.bumptech.glide.Glide;
 import org.drinkless.tdlib.TdApi;
 import java.io.File;
+import java.util.Set;
 
 public class PreviewActivity extends BaseActivity {
     private ExoPlayer player;
@@ -28,6 +29,16 @@ public class PreviewActivity extends BaseActivity {
         ((TextView) findViewById(R.id.cap)).setText(a.caption);
         View back = findViewById(R.id.back); Anim.press(back); back.setOnClickListener(v -> finish());
         View dl = findViewById(R.id.dl); Anim.press(dl); dl.setOnClickListener(v -> DownloadHelper.download(this, a));
+
+        final TextView fav = findViewById(R.id.fav);
+        fav.setText(Prefs.favs().contains(a.key()) ? "\u2605" : "\u2606");
+        Anim.press(fav);
+        fav.setOnClickListener(v -> {
+            Set<String> fs = Prefs.favs();
+            if (!fs.remove(a.key())) fs.add(a.key());
+            Prefs.setFavs(fs);
+            fav.setText(fs.contains(a.key()) ? "\u2605" : "\u2606");
+        });
 
         final int kind = a.previewKind();
         final View wait = findViewById(R.id.wait);

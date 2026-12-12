@@ -6,7 +6,8 @@ public class Asset {
     public long chatId, messageId, size;
     public int type, fileId, thumbFileId, duration, date;
     public String name = "", caption = "";
-    public boolean forwarded;
+    public boolean forwarded, selected;
+    public String key() { return chatId + ":" + messageId; }
 
     public String ext() { int i = name.lastIndexOf('.'); return i < 0 ? "" : name.substring(i + 1).toLowerCase(); }
     /** 0 none, 1 image, 2 video, 3 audio */

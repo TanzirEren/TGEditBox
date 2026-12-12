@@ -20,6 +20,7 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/info" style="@style/T.Body"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/cap" style="@style/T.Small" android:maxLines="2" android:ellipsize="end"/>
             </LinearLayout>
+            <TextView android:id="@+id/fav" style="@style/T.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="10dp" android:text="\u2606" android:textSize="22sp" android:textColor="#E0565F"/>
             <TextView android:id="@+id/dl" style="@style/T.Btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="22dp" android:paddingEnd="22dp" android:text="Download" android:textColor="@color/white"/>
         </LinearLayout>
     </com.tg.edit.box.jxs.NeuLayout>

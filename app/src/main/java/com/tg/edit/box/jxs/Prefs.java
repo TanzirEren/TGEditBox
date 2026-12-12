@@ -13,4 +13,10 @@ public class Prefs {
     public static void setFolderMode(int m) { sp.edit().putInt("fmode", m).apply(); }
     public static Uri folderUri() { String s = sp.getString("furi", null); return s == null ? null : Uri.parse(s); }
     public static void setFolderUri(Uri u) { sp.edit().putString("furi", u == null ? null : u.toString()).apply(); }
+    public static int parallel() { return sp.getInt("par", 4); }
+    public static void setParallel(int n) { sp.edit().putInt("par", n).apply(); }
+    public static java.util.Set<String> favs() { return new java.util.HashSet<>(sp.getStringSet("favs", new java.util.HashSet<String>())); }
+    public static void setFavs(java.util.Set<String> s) { sp.edit().putStringSet("favs", new java.util.HashSet<>(s)).apply(); }
+    public static java.util.Set<String> done() { return new java.util.HashSet<>(sp.getStringSet("done", new java.util.HashSet<String>())); }
+    public static void setDone(java.util.Set<String> s) { sp.edit().putStringSet("done", new java.util.HashSet<>(s)).apply(); }
 }

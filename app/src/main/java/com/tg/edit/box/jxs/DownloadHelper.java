@@ -1,10 +1,12 @@
 package com.tg.edit.box.jxs;
 
-import android.app.AlertDialog;
+import android.content.UriPermission;
 import android.net.Uri;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.documentfile.provider.DocumentFile;
-import android.content.UriPermission;
+import java.util.Collections;
+import java.util.List;
 import java.util.function.Consumer;
 
 public class DownloadHelper {
@@ -16,10 +18,13 @@ public class DownloadHelper {
         "Every download opens the folder picker.",
         "Always saves to Download/TG EditBox, never asks."};
 
-    public static void download(final BaseActivity a, final Asset it) {
+    public static void download(BaseActivity a, Asset it) { downloadMany(a, Collections.singletonList(it)); }
+
+    public static void downloadMany(final BaseActivity a, final List<Asset> list) {
+        if (list.isEmpty()) return;
         choose(a, uri -> {
-            DownloadStore.start(a, it, uri);
-            Toast.makeText(a, "Added to downloads", Toast.LENGTH_SHORT).show();
+            DownloadStore.enqueue(a, list, uri);
+            Toast.makeText(a, list.size() + (list.size() == 1 ? " file" : " files") + " added to downloads", Toast.LENGTH_SHORT).show();
         });
     }
 
