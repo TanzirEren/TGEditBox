@@ -8,6 +8,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.function.Consumer;
 public class BaseActivity extends AppCompatActivity {
     private Consumer<Uri> folderCb;
+    @Override protected void onCreate(android.os.Bundle b) {
+        setTheme(Themes.style(Prefs.theme()));
+        super.onCreate(b);
+    }
     private final ActivityResultLauncher<Uri> folderLauncher =
         registerForActivityResult(new ActivityResultContracts.OpenDocumentTree(), uri -> {
             if (uri != null) {

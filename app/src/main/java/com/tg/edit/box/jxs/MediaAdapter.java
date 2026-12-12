@@ -18,10 +18,10 @@ public class MediaAdapter extends RecyclerView.Adapter<MediaAdapter.VH> {
     private final List<Asset> items;
     private final Click click;
     private int cell, last = -1;
-    public MediaAdapter(Context c, List<Asset> items, Click click) {
+    public MediaAdapter(Context c, List<Asset> items, int columns, Click click) {
         this.items = items; this.click = click;
         int w = c.getResources().getDisplayMetrics().widthPixels;
-        cell = (w - UI.dp(c, 16) - 3 * UI.dp(c, 8)) / 3;
+        cell = (w - UI.dp(c, 16) - columns * UI.dp(c, 8)) / columns;
     }
     public void reset() { last = -1; }
 
@@ -57,6 +57,7 @@ public class MediaAdapter extends RecyclerView.Adapter<MediaAdapter.VH> {
         final Asset a = items.get(pos);
         bindSel(h, a, false);
         h.name.setText(a.name);
+        h.name.setVisibility(Prefs.bool("names", true) ? View.VISIBLE : View.GONE);
         h.type.setImageResource(a.icon());
         h.fwd.setVisibility(a.forwarded ? View.VISIBLE : View.GONE);
         String m = a.duration > 0 ? String.format("%d:%02d", a.duration / 60, a.duration % 60) : UI.size(a.size);
@@ -67,7 +68,7 @@ public class MediaAdapter extends RecyclerView.Adapter<MediaAdapter.VH> {
         int pad = UI.dp(c, 26);
         h.thumb.setPadding(pad, pad, pad, pad);
         h.thumb.setImageResource(a.icon());
-        h.thumb.setColorFilter(c.getColor(R.color.shadow_light));
+        h.thumb.setColorFilter(UI.attr(c, R.attr.appLight));
         if (a.thumbFileId != 0) {
             TdManager.get().fetch(a.thumbFileId, 1, f -> {
                 boolean done = f.local.isDownloadingCompleted;

@@ -16,7 +16,7 @@ public class NeuLayout extends FrameLayout {
     public NeuLayout(Context c, float radiusDp, float depthDp) {
         super(c);
         float d = c.getResources().getDisplayMetrics().density;
-        init(c, radiusDp * d, depthDp * d, c.getColor(R.color.surface));
+        init(c, radiusDp * d, depthDp * d, UI.attr(c, R.attr.appSurface));
     }
     public NeuLayout(Context c, AttributeSet a) {
         super(c, a);
@@ -24,15 +24,15 @@ public class NeuLayout extends FrameLayout {
         TypedArray t = c.obtainStyledAttributes(a, R.styleable.NeuLayout);
         float rad = t.getDimension(R.styleable.NeuLayout_neuRadius, 16 * d);
         float dep = t.getDimension(R.styleable.NeuLayout_neuDepth, 5 * d);
-        int col = t.getColor(R.styleable.NeuLayout_neuColor, c.getColor(R.color.surface));
+        int col = t.getColor(R.styleable.NeuLayout_neuColor, UI.attr(c, R.attr.appSurface));
         t.recycle();
         init(c, rad, dep, col);
     }
     private void init(Context c, float rad, float dep, int col) {
         radius = rad; depth = dep; base = col;
-        lightC = c.getColor(R.color.shadow_light);
-        darkC = c.getColor(R.color.shadow_dark);
-        activeC = c.getColor(R.color.accent_dark);
+        lightC = UI.attr(c, R.attr.appLight);
+        darkC = UI.attr(c, R.attr.appDark);
+        activeC = UI.attr(c, R.attr.appAccentDark);
         setWillNotDraw(false);
         setLayerType(LAYER_TYPE_SOFTWARE, null);
         int i = inset();

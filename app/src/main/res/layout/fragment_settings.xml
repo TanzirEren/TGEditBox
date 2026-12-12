@@ -1,33 +1,3 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/T.Title" android:text="Settings" android:layout_marginBottom="10dp"/>
-    <com.tg.edit.box.jxs.NeuLayout android:id="@+id/cardFolder" android:layout_width="match_parent" android:layout_height="wrap_content" app:neuRadius="18dp" app:neuDepth="4dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/T.Body" android:text="Download folder mode" android:textSize="13sp"/>
-            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:layout_marginTop="8dp">
-                <LinearLayout android:id="@+id/modes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal"/>
-            </HorizontalScrollView>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/modeDesc" style="@style/T.Small" android:layout_marginTop="8dp"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/folderName" style="@style/T.Small" android:layout_marginTop="8dp" android:textColor="@color/white"/>
-            <TextView android:id="@+id/pick" style="@style/T.Btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:paddingStart="20dp" android:paddingEnd="20dp" android:text="Choose folder" android:textColor="@color/white"/>
-        </LinearLayout>
-    </com.tg.edit.box.jxs.NeuLayout>
-    <com.tg.edit.box.jxs.NeuLayout android:id="@+id/cardPar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:neuRadius="18dp" app:neuDepth="4dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
-            <TextView style="@style/T.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Parallel downloads (speed)" android:textSize="13sp"/>
-            <TextView style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="More files at once is faster, but too many can trigger Telegram rate limits."/>
-            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:layout_marginTop="8dp">
-                <LinearLayout android:id="@+id/par" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal"/>
-            </HorizontalScrollView>
-        </LinearLayout>
-    </com.tg.edit.box.jxs.NeuLayout>
-    <com.tg.edit.box.jxs.NeuLayout android:id="@+id/cardAcc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:neuRadius="18dp" app:neuDepth="4dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/T.Body" android:text="Account" android:textSize="13sp"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/T.Small" android:layout_marginTop="4dp" android:text="Logging out clears the local Telegram session on this phone."/>
-            <TextView android:id="@+id/logout" style="@style/T.Btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:paddingStart="20dp" android:paddingEnd="20dp" android:text="Log out" android:textColor="@color/white"/>
-        </LinearLayout>
-    </com.tg.edit.box.jxs.NeuLayout>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/T.Small" android:layout_marginTop="14dp" android:gravity="center" android:text="TG EditBox 1.0.0  •  Phase 1"/>
-</LinearLayout>
+    <LinearLayout android:id="@+id/root" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
 </ScrollView>

@@ -7,7 +7,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class LoginActivity extends AppCompatActivity implements TdManager.AuthListener {
+public class LoginActivity extends BaseActivity implements TdManager.AuthListener {
     private View s1, s2, s3, card;
     private EditText apiId, apiHash, phone, code, pass;
     private TextView btn, msg;

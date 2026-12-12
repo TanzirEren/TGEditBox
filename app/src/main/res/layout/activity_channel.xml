@@ -8,7 +8,7 @@
             <ImageView android:layout_width="38dp" android:layout_height="38dp" android:padding="9dp" android:src="@drawable/ic_search"/>
         </com.tg.edit.box.jxs.NeuLayout>
         <com.tg.edit.box.jxs.NeuLayout android:id="@+id/btnSort" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2dp" app:neuRadius="14dp" app:neuDepth="3dp">
-            <TextView style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="38dp" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="Sort" android:textColor="@color/white"/>
+            <TextView style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="38dp" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="Sort" android:textColor="?attr/appText"/>
         </com.tg.edit.box.jxs.NeuLayout>
     </LinearLayout>
     <EditText android:id="@+id/searchBox" style="@style/T.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginBottom="6dp" android:hint="Search name or caption, then press Enter" android:imeOptions="actionSearch" android:inputType="text" android:visibility="gone"/>
@@ -17,7 +17,7 @@
     </HorizontalScrollView>
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/grid" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:clipToPadding="false"/>
-        <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center" android:indeterminateTint="@color/accent"/>
+        <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center" android:indeterminateTint="?attr/appAccent"/>
         <TextView android:id="@+id/empty" style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="Nothing here" android:visibility="gone"/>
     </FrameLayout>
     <com.tg.edit.box.jxs.NeuLayout android:id="@+id/selBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4dp" android:visibility="gone" app:neuRadius="20dp" app:neuDepth="4dp">

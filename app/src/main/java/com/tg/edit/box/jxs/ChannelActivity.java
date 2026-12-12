@@ -82,17 +82,18 @@ public class ChannelActivity extends BaseActivity {
         close.setOnClickListener(v -> clearSelection());
 
         Session.items = items;
-        adapter = new MediaAdapter(this, items, new MediaAdapter.Click() {
+        adapter = new MediaAdapter(this, items, Prefs.columns(), new MediaAdapter.Click() {
             @Override public void tap(int pos) { onTap(pos); }
             @Override public void longTap(int pos) { onLongTap(pos); }
             @Override public void download(Asset a) { DownloadHelper.download(ChannelActivity.this, a); }
         });
         final RecyclerView rv = findViewById(R.id.grid);
-        rv.setLayoutManager(new GridLayoutManager(this, 3));
+        rv.setLayoutManager(new GridLayoutManager(this, Prefs.columns()));
         rv.setAdapter(adapter);
         rv.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override public void onScrolled(RecyclerView r, int dx, int dy) { if (!r.canScrollVertically(1)) loadMore(); }
         });
+        sort = Prefs.defSort();
         select(0);
     }
 
@@ -275,7 +276,7 @@ public class ChannelActivity extends BaseActivity {
         String[] m = {
             "Select all (whole channel)", "From here to last", "From here to there", "Invert selection",
             "First N items...", "Larger than X MB...", "Name contains...", "Not downloaded yet",
-            "Favorite / unfavorite selected", "Clear selection"};
+            "Duplicates (same name and size)", "Favorite / unfavorite selected", "Clear selection"};
         new AlertDialog.Builder(this).setTitle("Select").setItems(m, (d, w) -> {
             switch (w) {
                 case 0: ensureAllLoaded(() -> selectWhere(a -> true)); break;
@@ -306,7 +307,12 @@ public class ChannelActivity extends BaseActivity {
                         ensureAllLoaded(() -> selectWhere(a -> a.name.toLowerCase().contains(q) || a.caption.toLowerCase().contains(q)));
                     }); break;
                 case 7: ensureAllLoaded(() -> selectWhere(a -> !DownloadStore.isDone(a))); break;
-                case 8: toggleFavs(); break;
+                case 8: {
+                    final java.util.Set<String> seen = new java.util.HashSet<>();
+                    ensureAllLoaded(() -> selectWhere(a -> !seen.add(a.name + "|" + a.size)));
+                    break;
+                }
+                case 9: toggleFavs(); break;
                 default: clearSelection();
             }
         }).show();

@@ -183,6 +183,9 @@ public class DownloadStore {
         }
     }
 
+    public static String mimeOf(String name) { return mime(name); }
+    public static void resetDone() { doneKeys = new HashSet<>(); Prefs.setDone(doneKeys); }
+
     private static String mime(String name) {
         int i = name.lastIndexOf('.');
         String e = i < 0 ? "" : name.substring(i + 1).toLowerCase();

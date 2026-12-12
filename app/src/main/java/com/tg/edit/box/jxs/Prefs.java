@@ -19,4 +19,12 @@ public class Prefs {
     public static void setFavs(java.util.Set<String> s) { sp.edit().putStringSet("favs", new java.util.HashSet<>(s)).apply(); }
     public static java.util.Set<String> done() { return new java.util.HashSet<>(sp.getStringSet("done", new java.util.HashSet<String>())); }
     public static void setDone(java.util.Set<String> s) { sp.edit().putStringSet("done", new java.util.HashSet<>(s)).apply(); }
+    public static int theme() { return sp.getInt("theme", 0); }
+    public static void setTheme(int i) { sp.edit().putInt("theme", i).apply(); }
+    public static int columns() { return sp.getInt("cols", 3); }
+    public static void setColumns(int n) { sp.edit().putInt("cols", n).apply(); }
+    public static int defSort() { return sp.getInt("dsort", 0); }
+    public static void setDefSort(int n) { sp.edit().putInt("dsort", n).apply(); }
+    public static boolean bool(String k, boolean def) { return sp.getBoolean(k, def); }
+    public static void setBool(String k, boolean v) { sp.edit().putBoolean(k, v).apply(); }
 }

@@ -44,7 +44,7 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.VH> {
         h.sub.setText(kind);
         h.avatar.setTag(c.id);
         h.avatar.setImageResource(R.drawable.ic_chats);
-        h.avatar.setColorFilter(h.itemView.getContext().getColor(R.color.dim));
+        h.avatar.setColorFilter(UI.attr(h.itemView.getContext(), R.attr.appDim));
         if (c.photo != null && !saved) {
             final long id = c.id;
             TdManager.get().fetch(c.photo.small.id, 2, f -> {

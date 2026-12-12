@@ -20,8 +20,22 @@ public class DownloadHelper {
 
     public static void download(BaseActivity a, Asset it) { downloadMany(a, Collections.singletonList(it)); }
 
-    public static void downloadMany(final BaseActivity a, final List<Asset> list) {
+    public static void downloadMany(final BaseActivity a, List<Asset> input) {
+        final List<Asset> list = new java.util.ArrayList<>();
+        int skipped = 0;
+        for (Asset x : input) {
+            if (Prefs.bool("skipDone", true) && DownloadStore.isDone(x)) skipped++; else list.add(x);
+        }
+        if (skipped > 0) Toast.makeText(a, skipped + " already downloaded, skipped", Toast.LENGTH_SHORT).show();
         if (list.isEmpty()) return;
+        if (list.size() > 50 && Prefs.bool("confirmBig", true)) {
+            new AlertDialog.Builder(a).setTitle("Download " + list.size() + " files?")
+                .setPositiveButton("Download", (d, w) -> start(a, list))
+                .setNegativeButton("Cancel", null).show();
+        } else start(a, list);
+    }
+
+    private static void start(final BaseActivity a, final List<Asset> list) {
         choose(a, uri -> {
             DownloadStore.enqueue(a, list, uri);
             Toast.makeText(a, list.size() + (list.size() == 1 ? " file" : " files") + " added to downloads", Toast.LENGTH_SHORT).show();

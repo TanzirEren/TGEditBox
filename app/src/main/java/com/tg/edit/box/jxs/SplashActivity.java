@@ -13,7 +13,7 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class SplashActivity extends AppCompatActivity implements TdManager.AuthListener {
+public class SplashActivity extends BaseActivity implements TdManager.AuthListener {
     private boolean minDone, went, blocked;
     private final Handler h = new Handler(Looper.getMainLooper());
     @Override protected void onCreate(Bundle b) {
