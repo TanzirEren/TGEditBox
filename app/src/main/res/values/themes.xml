@@ -140,6 +140,121 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
+    <style name="Theme.TG.Cloud" parent="AppTheme">
+        <item name="appBg">#EAF1FB</item>
+        <item name="appSurface">#EAF1FB</item>
+        <item name="appLight">#FFFFFF</item>
+        <item name="appDark">#C2CEE0</item>
+        <item name="appAccent">#2F6BFF</item>
+        <item name="appAccentDark">#1F4CC4</item>
+        <item name="appText">#17202F</item>
+        <item name="appDim">#66728A</item>
+        <item name="appInput">#DCE5F2</item>
+        <item name="android:windowBackground">#EAF1FB</item>
+        <item name="android:statusBarColor">#EAF1FB</item>
+        <item name="android:navigationBarColor">#EAF1FB</item>
+        <item name="colorPrimary">#2F6BFF</item>
+        <item name="colorPrimaryVariant">#1F4CC4</item>
+        <item name="colorSecondary">#2F6BFF</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:textColorPrimary">#17202F</item>
+        <item name="android:textColorSecondary">#66728A</item>
+        <item name="android:textColorHint">#66728A</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Theme.TG.Rose" parent="AppTheme">
+        <item name="appBg">#FBEDF1</item>
+        <item name="appSurface">#FBEDF1</item>
+        <item name="appLight">#FFFFFF</item>
+        <item name="appDark">#E3C3CD</item>
+        <item name="appAccent">#E8457A</item>
+        <item name="appAccentDark">#B82E5B</item>
+        <item name="appText">#2A1820</item>
+        <item name="appDim">#8A6672</item>
+        <item name="appInput">#F2DCE3</item>
+        <item name="android:windowBackground">#FBEDF1</item>
+        <item name="android:statusBarColor">#FBEDF1</item>
+        <item name="android:navigationBarColor">#FBEDF1</item>
+        <item name="colorPrimary">#E8457A</item>
+        <item name="colorPrimaryVariant">#B82E5B</item>
+        <item name="colorSecondary">#E8457A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:textColorPrimary">#2A1820</item>
+        <item name="android:textColorSecondary">#8A6672</item>
+        <item name="android:textColorHint">#8A6672</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Theme.TG.Mint" parent="AppTheme">
+        <item name="appBg">#E8F6EF</item>
+        <item name="appSurface">#E8F6EF</item>
+        <item name="appLight">#FFFFFF</item>
+        <item name="appDark">#BFDCCE</item>
+        <item name="appAccent">#14A36B</item>
+        <item name="appAccentDark">#0D7A50</item>
+        <item name="appText">#14261E</item>
+        <item name="appDim">#5F7F70</item>
+        <item name="appInput">#D7EBE0</item>
+        <item name="android:windowBackground">#E8F6EF</item>
+        <item name="android:statusBarColor">#E8F6EF</item>
+        <item name="android:navigationBarColor">#E8F6EF</item>
+        <item name="colorPrimary">#14A36B</item>
+        <item name="colorPrimaryVariant">#0D7A50</item>
+        <item name="colorSecondary">#14A36B</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:textColorPrimary">#14261E</item>
+        <item name="android:textColorSecondary">#5F7F70</item>
+        <item name="android:textColorHint">#5F7F70</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Theme.TG.Peach" parent="AppTheme">
+        <item name="appBg">#FDF0E6</item>
+        <item name="appSurface">#FDF0E6</item>
+        <item name="appLight">#FFFFFF</item>
+        <item name="appDark">#E8CDB6</item>
+        <item name="appAccent">#F0762B</item>
+        <item name="appAccentDark">#C25517</item>
+        <item name="appText">#2B1C12</item>
+        <item name="appDim">#8C6D58</item>
+        <item name="appInput">#F4E0D0</item>
+        <item name="android:windowBackground">#FDF0E6</item>
+        <item name="android:statusBarColor">#FDF0E6</item>
+        <item name="android:navigationBarColor">#FDF0E6</item>
+        <item name="colorPrimary">#F0762B</item>
+        <item name="colorPrimaryVariant">#C25517</item>
+        <item name="colorSecondary">#F0762B</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:textColorPrimary">#2B1C12</item>
+        <item name="android:textColorSecondary">#8C6D58</item>
+        <item name="android:textColorHint">#8C6D58</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Theme.TG.Lavender" parent="AppTheme">
+        <item name="appBg">#F0ECFA</item>
+        <item name="appSurface">#F0ECFA</item>
+        <item name="appLight">#FFFFFF</item>
+        <item name="appDark">#CFC6E6</item>
+        <item name="appAccent">#7C5CF0</item>
+        <item name="appAccentDark">#5A3FC4</item>
+        <item name="appText">#1F1A33</item>
+        <item name="appDim">#756F94</item>
+        <item name="appInput">#E3DDF3</item>
+        <item name="android:windowBackground">#F0ECFA</item>
+        <item name="android:statusBarColor">#F0ECFA</item>
+        <item name="android:navigationBarColor">#F0ECFA</item>
+        <item name="colorPrimary">#7C5CF0</item>
+        <item name="colorPrimaryVariant">#5A3FC4</item>
+        <item name="colorSecondary">#7C5CF0</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:textColorPrimary">#1F1A33</item>
+        <item name="android:textColorSecondary">#756F94</item>
+        <item name="android:textColorHint">#756F94</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
     <style name="WinAnim" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
         <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>

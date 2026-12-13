@@ -30,6 +30,7 @@ public class ChannelActivity extends BaseActivity {
     private boolean loading, end, loadAll, rangeMode;
     private Runnable afterAll;
     private String query = "";
+    private String chatTitle = "";
     private final List<Asset> items = new ArrayList<>();
     private MediaAdapter adapter;
     private View progress, empty, selBar;
@@ -41,7 +42,9 @@ public class ChannelActivity extends BaseActivity {
         super.onCreate(b);
         setContentView(R.layout.activity_channel);
         chatId = getIntent().getLongExtra("chatId", 0);
-        ((TextView) findViewById(R.id.title)).setText(getIntent().getStringExtra("title"));
+        chatTitle = getIntent().getStringExtra("title");
+        if (chatTitle == null) chatTitle = "";
+        ((TextView) findViewById(R.id.title)).setText(chatTitle);
         progress = findViewById(R.id.progress); empty = findViewById(R.id.empty);
         View back = findViewById(R.id.back); Anim.press(back); back.setOnClickListener(v -> onBackPressed());
 
@@ -143,7 +146,7 @@ public class ChannelActivity extends BaseActivity {
             if (err != null) { end = true; Toast.makeText(this, err, Toast.LENGTH_SHORT).show(); }
             if (ms == null || ms.length == 0) end = true;
             int start = items.size();
-            if (ms != null) for (TdApi.Message m : ms) { Asset a = Asset.from(m); if (a != null) items.add(a); }
+            if (ms != null) for (TdApi.Message m : ms) { Asset a = Asset.from(m); if (a != null) { a.chatTitle = chatTitle; items.add(a); } }
             int added = items.size() - start;
             if (added > 0) {
                 if (sort == 0) adapter.notifyItemRangeInserted(start, added);
@@ -179,7 +182,7 @@ public class ChannelActivity extends BaseActivity {
         for (int i = 0; i < ids.size(); i++) {
             final int idx = i;
             TdManager.get().send(new TdApi.GetMessage(chatId, ids.get(i)), r -> {
-                if (r instanceof TdApi.Message) out[idx] = Asset.from((TdApi.Message) r);
+                if (r instanceof TdApi.Message) { out[idx] = Asset.from((TdApi.Message) r); if (out[idx] != null) out[idx].chatTitle = chatTitle; }
                 if (left.decrementAndGet() == 0) runOnUiThread(() -> {
                     if (myGen != gen) return;
                     for (Asset a : out) if (a != null) items.add(a);

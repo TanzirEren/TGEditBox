@@ -1,0 +1,3 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/ic_download">
+    <target android:name="p" android:animation="@animator/draw_on"/>
+</animated-vector>

@@ -132,6 +132,60 @@ public class TdManager {
             }));
     }
 
+    // ---- channel / group facts (owner, admin, public, private) ----
+    public static final int F_CHANNEL = 1, F_GROUP = 2, F_MINE = 4, F_OWNER = 8, F_PUBLIC = 16;
+    public static final Map<Long, Integer> META = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public void loadMeta(final List<TdApi.Chat> chats, final Runnable done) {
+        final List<TdApi.Chat> todo = new ArrayList<>();
+        for (TdApi.Chat c : chats)
+            if (c.type instanceof TdApi.ChatTypeSupergroup || c.type instanceof TdApi.ChatTypeBasicGroup) todo.add(c);
+        if (todo.isEmpty()) { main.post(done); return; }
+        final AtomicInteger left = new AtomicInteger(todo.size());
+        for (final TdApi.Chat c : todo) {
+            final Runnable fin = () -> { if (left.decrementAndGet() == 0) main.post(done); };
+            if (c.type instanceof TdApi.ChatTypeSupergroup) {
+                send(new TdApi.GetSupergroup(((TdApi.ChatTypeSupergroup) c.type).supergroupId), r -> {
+                    if (r instanceof TdApi.Supergroup) {
+                        TdApi.Supergroup sg = (TdApi.Supergroup) r;
+                        int f = sg.isChannel ? F_CHANNEL : F_GROUP;
+                        f |= statusFlags(sg.status);
+                        if (hasUsername(sg)) f |= F_PUBLIC;
+                        META.put(c.id, f);
+                    }
+                    fin.run();
+                });
+            } else {
+                send(new TdApi.GetBasicGroup(((TdApi.ChatTypeBasicGroup) c.type).basicGroupId), r -> {
+                    if (r instanceof TdApi.BasicGroup) META.put(c.id, F_GROUP | statusFlags(((TdApi.BasicGroup) r).status));
+                    fin.run();
+                });
+            }
+        }
+    }
+
+    private static int statusFlags(TdApi.ChatMemberStatus s) {
+        if (s instanceof TdApi.ChatMemberStatusCreator) return F_MINE | F_OWNER;
+        if (s instanceof TdApi.ChatMemberStatusAdministrator) return F_MINE;
+        return 0;
+    }
+
+    /** Reflection keeps this working across TDLib versions (usernames vs username). */
+    private static boolean hasUsername(Object sg) {
+        try {
+            Object u = sg.getClass().getField("usernames").get(sg);
+            if (u != null) {
+                Object a = u.getClass().getField("activeUsernames").get(u);
+                if (a instanceof String[] && ((String[]) a).length > 0) return true;
+            }
+        } catch (Throwable ignored) { }
+        try {
+            Object s = sg.getClass().getField("username").get(sg);
+            if (s instanceof String && !((String) s).isEmpty()) return true;
+        } catch (Throwable ignored) { }
+        return false;
+    }
+
     private boolean accept(TdApi.Chat c) {
         if (c.type instanceof TdApi.ChatTypeSupergroup || c.type instanceof TdApi.ChatTypeBasicGroup) return true;
         return c.type instanceof TdApi.ChatTypePrivate && ((TdApi.ChatTypePrivate) c.type).userId == myId;

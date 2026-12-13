@@ -42,7 +42,7 @@ public class SettingsFragment extends Fragment {
         root = v.findViewById(R.id.root);
         TextView head = text("Settings", R.style.T_Title);
         root.addView(head);
-        themes(); folder(); speed(); display(); behavior(); storage(); account(); about();
+        themes(); folder(); speed(); saving(); display(); behavior(); stats(); storage(); account(); about();
         refreshAll();
         return v;
     }
@@ -200,7 +200,15 @@ public class SettingsFragment extends Fragment {
     }
 
     private void display() {
-        LinearLayout col = card("Display", "Takes effect next time you open a channel");
+        LinearLayout col = card("Display", "Grid and sort apply next time you open a channel");
+        label(col, "Interface style");
+        chips(col, new String[]{"Glass (iOS)", "Neumorphic"}, () -> Prefs.bool("glass", true) ? 0 : 1, i -> {
+            boolean g = i == 0;
+            if (g == Prefs.bool("glass", true)) return;
+            Prefs.setBool("glass", g);
+            requireActivity().recreate();
+        });
+        toggle(col, "Animated background", "Slow moving colour glow behind the glass (applies on next screen)", "aurora", true);
         label(col, "Grid columns");
         chips(col, new String[]{"2", "3", "4"}, () -> Prefs.columns() - 2, i -> Prefs.setColumns(i + 2));
         label(col, "Default sort");
@@ -208,8 +216,31 @@ public class SettingsFragment extends Fragment {
         toggle(col, "Show file names", "Names under each thumbnail", "names", true);
     }
 
+    private void saving() {
+        LinearLayout col = card("Smart saving", "How your files are named and organised");
+        toggle(col, "Organise by type", "Saves into Videos, Audio, Images, Motion and Files sub-folders", "organize", false);
+        label(col, "Rename saved files");
+        chips(col, new String[]{"Original", "Channel_name", "Date_name", "001_name"}, Prefs::rename, Prefs::setRename);
+    }
+
+    private void stats() {
+        LinearLayout col = card("Your stats", "Everything you saved with TG EditBox");
+        final TextView t = text("", R.style.T_Body);
+        col.addView(t, lp(-2, -2, 8));
+        refreshers.add(() -> {
+            int n = 0;
+            for (int i = 1; i <= 5; i++) n += Prefs.statCount(i);
+            long b = Prefs.statBytes();
+            t.setText(n + " files saved  \u2022  " + (b <= 0 ? "0 KB" : UI.size(b)) + "\nVideos " + Prefs.statCount(Asset.VIDEO)
+                + "   Audio " + Prefs.statCount(Asset.AUDIO) + "   Photos " + Prefs.statCount(Asset.PHOTO)
+                + "   Files " + Prefs.statCount(Asset.FILE) + "   Motion " + Prefs.statCount(Asset.MOTION));
+        });
+        button(col, "Reset stats", x -> { Prefs.resetStats(); refreshAll(); });
+    }
+
     private void behavior() {
         LinearLayout col = card("Behavior", null);
+        toggle(col, "Download on Wi-Fi only", "Queued files wait until you are on Wi-Fi or Ethernet", "wifiOnly", false);
         toggle(col, "Skip already downloaded", "Files you saved before are not downloaded again", "skipDone", true);
         toggle(col, "Confirm big batches", "Ask before downloading more than 50 files", "confirmBig", true);
         toggle(col, "Auto-play previews", "Start video and audio as soon as they load", "autoplay", true);
@@ -265,7 +296,7 @@ public class SettingsFragment extends Fragment {
     }
 
     private void about() {
-        TextView t = text("TG EditBox 1.0.0  \u2022  Phase 3", R.style.T_Small);
+        TextView t = text("TG EditBox 1.0.1", R.style.T_Small);
         t.setGravity(Gravity.CENTER);
         root.addView(t, lp(-1, -2, 16));
     }

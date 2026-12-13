@@ -8,6 +8,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.function.Consumer;
 public class BaseActivity extends AppCompatActivity {
     private Consumer<Uri> folderCb;
+    /** Every screen gets the moving aurora backdrop behind its content. */
+    @Override public void setContentView(int layoutResID) {
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.addView(new AuroraView(this), new android.widget.FrameLayout.LayoutParams(-1, -1));
+        getLayoutInflater().inflate(layoutResID, root, true);
+        super.setContentView(root);
+    }
     @Override protected void onCreate(android.os.Bundle b) {
         setTheme(Themes.style(Prefs.theme()));
         super.onCreate(b);

@@ -3,14 +3,19 @@ package com.tg.edit.box.jxs;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.*;
+import android.os.Build;
 import android.util.AttributeSet;
 import android.widget.FrameLayout;
+
+/** Card that draws iOS-style frosted glass (default) or classic neumorphism. */
 public class NeuLayout extends FrameLayout {
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF r = new RectF();
+    private final Path path = new Path();
     private float radius, depth;
-    private int base, lightC, darkC, activeC;
-    private boolean active;
+    private int base, lightC, darkC, activeC, accent;
+    private boolean active, glass, light, strong;
+    private Shader hi, edge;
 
     public NeuLayout(Context c) { this(c, 14, 4); }
     public NeuLayout(Context c, float radiusDp, float depthDp) {
@@ -33,16 +38,65 @@ public class NeuLayout extends FrameLayout {
         lightC = UI.attr(c, R.attr.appLight);
         darkC = UI.attr(c, R.attr.appDark);
         activeC = UI.attr(c, R.attr.appAccentDark);
+        accent = UI.attr(c, R.attr.appAccent);
+        glass = Prefs.bool("glass", true);
+        light = Color.luminance(UI.attr(c, R.attr.appBg)) > 0.6f;
         setWillNotDraw(false);
         setLayerType(LAYER_TYPE_SOFTWARE, null);
         int i = inset();
         setPadding(getPaddingLeft() + i, getPaddingTop() + i, getPaddingRight() + i, getPaddingBottom() + i);
     }
-    private int inset() { return (int) (depth * 1.7f); }
+    private int inset() { return (int) (depth * (glass ? 2.4f : 1.7f)); }
     public void setActive(boolean a) { active = a; invalidate(); }
+    /** More opaque glass, for things floating over scrolling content (the dock). */
+    public void setStrong(boolean s) { strong = s; invalidate(); }
+
+    @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
+        float i = inset();
+        r.set(i, i, w - i, h - i);
+        hi = new LinearGradient(r.left, r.top, r.right, r.bottom,
+            new int[]{light ? 0x66FFFFFF : 0x38FFFFFF, 0x00FFFFFF, light ? 0x22FFFFFF : 0x12FFFFFF}, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP);
+        edge = new LinearGradient(r.left, r.top, r.right, r.bottom,
+            new int[]{light ? 0xFFFFFFFF : 0x99FFFFFF, light ? 0x55FFFFFF : 0x14FFFFFF}, null, Shader.TileMode.CLAMP);
+    }
+
     @Override protected void onDraw(Canvas c) {
         float i = inset();
         r.set(i, i, getWidth() - i, getHeight() - i);
+        if (glass) drawGlass(c); else drawNeu(c);
+    }
+
+    private void drawGlass(Canvas c) {
+        path.reset();
+        path.addRoundRect(r, radius, radius, Path.Direction.CW);
+        // soft drop shadow outside the glass
+        c.save();
+        if (Build.VERSION.SDK_INT >= 26) c.clipOutPath(path); else c.clipPath(path, Region.Op.DIFFERENCE);
+        p.reset(); p.setAntiAlias(true);
+        p.setColor(light ? 0x40384A6E : 0x66000000);
+        p.setMaskFilter(new BlurMaskFilter(Math.max(2f, depth * 1.9f), BlurMaskFilter.Blur.NORMAL));
+        c.translate(0, depth * 0.8f);
+        c.drawPath(path, p);
+        c.restore();
+        // glass body
+        p.reset(); p.setAntiAlias(true);
+        int fill = strong ? ((base & 0x00FFFFFF) | (light ? 0xE6000000 : 0xD2000000)) : (light ? 0x80FFFFFF : 0x24FFFFFF);
+        p.setColor(fill);
+        c.drawPath(path, p);
+        if (active) { p.setColor((accent & 0x00FFFFFF) | 0x66000000); c.drawPath(path, p); }
+        p.setShader(hi);
+        c.drawPath(path, p);
+        // bright rim
+        p.reset(); p.setAntiAlias(true);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(Math.max(1f, getResources().getDisplayMetrics().density * 1.1f));
+        p.setShader(active ? null : edge);
+        if (active) p.setColor(accent);
+        c.drawPath(path, p);
+    }
+
+    private void drawNeu(Canvas c) {
+        p.reset(); p.setAntiAlias(true);
         float blur = depth * 1.6f;
         p.setColor(base); p.setShadowLayer(blur, -depth, -depth, lightC);
         c.drawRoundRect(r, radius, radius, p);

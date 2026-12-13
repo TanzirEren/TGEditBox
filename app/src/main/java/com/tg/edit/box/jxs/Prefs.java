@@ -27,4 +27,20 @@ public class Prefs {
     public static void setDefSort(int n) { sp.edit().putInt("dsort", n).apply(); }
     public static boolean bool(String k, boolean def) { return sp.getBoolean(k, def); }
     public static void setBool(String k, boolean v) { sp.edit().putBoolean(k, v).apply(); }
+    public static java.util.Set<String> pins() { return new java.util.HashSet<>(sp.getStringSet("pins", new java.util.HashSet<String>())); }
+    public static void setPins(java.util.Set<String> s) { sp.edit().putStringSet("pins", new java.util.HashSet<>(s)).apply(); }
+    public static int rename() { return sp.getInt("rename", 0); }
+    public static void setRename(int i) { sp.edit().putInt("rename", i).apply(); }
+    public static int nextSeq() { int n = sp.getInt("seq", 0) + 1; sp.edit().putInt("seq", n).apply(); return n; }
+    public static void addStat(int type, long bytes) {
+        sp.edit().putInt("sn" + type, sp.getInt("sn" + type, 0) + 1)
+            .putLong("sb", sp.getLong("sb", 0) + bytes).apply();
+    }
+    public static int statCount(int type) { return sp.getInt("sn" + type, 0); }
+    public static long statBytes() { return sp.getLong("sb", 0); }
+    public static void resetStats() {
+        SharedPreferences.Editor e = sp.edit();
+        for (int i = 0; i <= 6; i++) e.remove("sn" + i);
+        e.remove("sb").apply();
+    }
 }
