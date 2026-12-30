@@ -28,7 +28,7 @@ public class MainActivity extends BaseActivity implements TdManager.AuthListener
         ((NeuLayout) findViewById(R.id.dock)).setStrong(true);
         for (int i = 0; i < 3; i++) {
             final int k = i;
-            findViewById(ids[i]).setOnClickListener(v -> show(k));
+            findViewById(ids[i]).setOnClickListener(v -> { v.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP); show(k); });
             Anim.press(findViewById(ids[i]));
         }
         show(lastTab);
@@ -38,7 +38,14 @@ public class MainActivity extends BaseActivity implements TdManager.AuthListener
         if (Build.VERSION.SDK_INT < 29 && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1);
         TdManager.get().addAuth(this);
+        DownloadStore.add(awake);
     }
+
+    private final DownloadStore.Listener awake = () -> {
+        boolean busy = false;
+        for (DownloadStore.Task t : DownloadStore.tasks) busy |= t.state == DownloadStore.S_DL || t.state == DownloadStore.S_SAVE;
+        if (busy) getWindow().addFlags(128); else getWindow().clearFlags(128);
+    };
 
     private void show(int i) {
         if (i == cur) return;
@@ -67,5 +74,5 @@ public class MainActivity extends BaseActivity implements TdManager.AuthListener
     @Override public void onAuth(int s) {
         if (s != TdManager.S_READY && s != TdManager.S_INIT) { startActivity(new Intent(this, LoginActivity.class)); finish(); }
     }
-    @Override protected void onDestroy() { TdManager.get().removeAuth(this); super.onDestroy(); }
+    @Override protected void onDestroy() { TdManager.get().removeAuth(this); DownloadStore.remove(awake); super.onDestroy(); }
 }

@@ -316,4 +316,5 @@
         <item name="android:background">@drawable/bg_btn</item>
         <item name="android:padding">13dp</item>
     </style>
+<style name="Theme.TG.Frost" parent="Theme.TG.Light"><item name="appBg">#EEF0F6</item><item name="appSurface">#F7F7FC</item><item name="appLight">#FFFFFF</item><item name="appDark">#C4C6DA</item><item name="appAccent">#4B3FE4</item><item name="appAccentDark">#3227B8</item><item name="appText">#17172B</item><item name="appDim">#74748C</item><item name="appInput">#E6E7F1</item><item name="colorPrimary">#4B3FE4</item><item name="colorSecondary">#4B3FE4</item><item name="android:windowBackground">#EEF0F6</item><item name="android:statusBarColor">#EEF0F6</item><item name="android:navigationBarColor">#EEF0F6</item></style>
 </resources>

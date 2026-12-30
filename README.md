@@ -1,9 +1,9 @@
-# TG EditBox (Phase 1)
+# Editrogram (Phase 1)
 Package: com.tg.edit.box.jxs | Java + XML | Neumorphism dark red UI
 
 ## Build (GitHub Actions)
 1. Create a new GitHub repo, upload everything in this folder (keep .github/ and tools/).
-2. Push to `main` (or Actions tab > Build TG EditBox > Run workflow).
+2. Push to `main` (or Actions tab > Build Editrogram > Run workflow).
 3. FIRST run builds TDLib from source (40-90 min). It is cached afterwards (~5 min builds).
 4. Download the APK from the run's Artifacts.
 

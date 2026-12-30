@@ -53,11 +53,11 @@ public class DownloadStore {
     private static void ensureDone() { if (doneKeys == null) doneKeys = Prefs.done(); }
     public static boolean isDone(Asset a) { ensureDone(); return doneKeys.contains(a.key()); }
 
-    /** Main thread. tree == null means the default Download/TG EditBox folder. */
+    /** Main thread. tree == null means the default Download/Editrogram folder. */
     public static void enqueue(Context ctx, List<Asset> items, Uri tree) {
         appCtx = ctx.getApplicationContext();
         registerNet();
-        String target = "Download/TG EditBox";
+        String target = "Download/Editrogram";
         if (tree != null) {
             DocumentFile d = DocumentFile.fromTreeUri(appCtx, tree);
             target = d != null && d.getName() != null ? d.getName() : "Custom folder";
@@ -227,12 +227,12 @@ public class DownloadStore {
                 ContentValues v = new ContentValues();
                 v.put(MediaStore.Downloads.DISPLAY_NAME, name);
                 v.put(MediaStore.Downloads.MIME_TYPE, mime);
-                v.put(MediaStore.Downloads.RELATIVE_PATH, "Download/TG EditBox" + (org ? "/" + sub : ""));
+                v.put(MediaStore.Downloads.RELATIVE_PATH, "Download/Editrogram" + (org ? "/" + sub : ""));
                 savedUri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
                 if (savedUri == null) throw new IOException("MediaStore insert failed");
                 copy(cr.openOutputStream(savedUri), path);
             } else {
-                File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "TG EditBox" + (org ? "/" + sub : ""));
+                File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Editrogram" + (org ? "/" + sub : ""));
                 dir.mkdirs();
                 File out = new File(dir, name);
                 int n = 1;

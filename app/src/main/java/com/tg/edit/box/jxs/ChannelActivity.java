@@ -105,6 +105,17 @@ public class ChannelActivity extends BaseActivity {
     }
 
     // ---------- loading ----------
+    private final Runnable refresh = () -> {
+        RecyclerView list = findViewById(R.id.list);
+        if (cat != 6 && !loading && !loadAll && !rangeMode && selBar.getVisibility() != View.VISIBLE && (list == null || !list.canScrollVertically(-1))) select(cat);
+    };
+    private final java.util.function.LongConsumer sync = id -> {
+        if (id != chatId) return;
+        View v = getWindow().getDecorView(); v.removeCallbacks(refresh); v.postDelayed(refresh, 1500);
+    };
+    @Override protected void onStart() { super.onStart(); TdManager.get().sync.add(sync); }
+    @Override protected void onStop() { TdManager.get().sync.remove(sync); getWindow().getDecorView().removeCallbacks(refresh); super.onStop(); }
+
     private void select(int c) {
         cat = c; gen++; fromId = 0; end = false; loading = false; loadAll = false; afterAll = null;
         rangeMode = false; anchor = -1;

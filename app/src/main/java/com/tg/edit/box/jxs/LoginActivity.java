@@ -39,10 +39,10 @@ public class LoginActivity extends BaseActivity implements TdManager.AuthListene
         onAuth(td.state());
     }
 
-    /** "TG EditBox" pops in letter by letter, then every letter keeps a gentle wave. */
+    /** "Editrogram" pops in letter by letter, then every letter keeps a gentle wave. */
     private void letters() {
         LinearLayout row = findViewById(R.id.letters);
-        final String title = "TG EditBox";
+        final String title = "Editrogram";
         for (int i = 0; i < title.length(); i++) {
             final int idx = i;
             final TextView t = new TextView(this);

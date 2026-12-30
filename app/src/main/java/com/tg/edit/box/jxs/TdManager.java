@@ -63,7 +63,15 @@ public class TdManager {
         main.post(() -> { for (AuthListener l : auth) l.onAuth(s); });
     }
 
+    public final List<java.util.function.LongConsumer> sync = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private void changed(long id) { main.post(() -> { for (java.util.function.LongConsumer c : sync) c.accept(id); }); }
+
     private void onUpdate(TdApi.Object o) {
+        if (o instanceof TdApi.UpdateNewMessage) changed(((TdApi.UpdateNewMessage) o).message.chatId);
+        if (o instanceof TdApi.UpdateDeleteMessages && ((TdApi.UpdateDeleteMessages) o).isPermanent) changed(((TdApi.UpdateDeleteMessages) o).chatId);
+        if (o instanceof TdApi.UpdateChatTitle) changed(((TdApi.UpdateChatTitle) o).chatId);
+        if (o instanceof TdApi.UpdateChatPhoto) changed(((TdApi.UpdateChatPhoto) o).chatId);
+        if (o instanceof TdApi.UpdateChatReadInbox) changed(((TdApi.UpdateChatReadInbox) o).chatId);
         if (o instanceof TdApi.UpdateAuthorizationState) handleAuth(((TdApi.UpdateAuthorizationState) o).authorizationState);
         else if (o instanceof TdApi.UpdateFile) dispatch(((TdApi.UpdateFile) o).file);
     }

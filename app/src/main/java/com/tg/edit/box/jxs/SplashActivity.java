@@ -20,15 +20,17 @@ public class SplashActivity extends BaseActivity implements TdManager.AuthListen
         super.onCreate(b);
         setContentView(R.layout.activity_splash);
         View logo = findViewById(R.id.logo), t = findViewById(R.id.title), g = findViewById(R.id.tag);
-        logo.setScaleX(.3f); logo.setScaleY(.3f); logo.setAlpha(0f);
-        logo.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(700).setInterpolator(new OvershootInterpolator(1.6f)).start();
+        logo.setScaleX(.2f); logo.setScaleY(.2f); logo.setAlpha(0f); logo.setRotationY(-180f);
+        logo.animate().scaleX(1f).scaleY(1f).alpha(1f).rotationY(0f).setDuration(1000).setInterpolator(new OvershootInterpolator(1.4f))
+            .withEndAction(() -> logo.animate().translationY(-18f).scaleX(1.05f).scaleY(1.05f).setDuration(450)
+                .withEndAction(() -> logo.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(350))).start();
         Anim.popIn(t, 350); Anim.popIn(g, 520);
         TdManager.get().start(getApplicationContext());
         TdManager.get().addAuth(this);
         String report = CrashLog.read(this);
         if (report == null) report = TdManager.get().initError;
         if (report != null) showReport(report);
-        h.postDelayed(() -> { minDone = true; go(false); }, 1500);
+        h.postDelayed(() -> { minDone = true; go(false); }, 2100);
         h.postDelayed(() -> go(true), 7000);
     }
     private void showReport(final String text) {
@@ -38,7 +40,7 @@ public class SplashActivity extends BaseActivity implements TdManager.AuthListen
             .setMessage(text)
             .setPositiveButton("Copy", (d, w) -> {
                 ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                cm.setPrimaryClip(ClipData.newPlainText("TG EditBox error", text));
+                cm.setPrimaryClip(ClipData.newPlainText("Editrogram error", text));
                 Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show();
             })
             .setNegativeButton("Close", null)

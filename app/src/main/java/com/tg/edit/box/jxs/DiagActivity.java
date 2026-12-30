@@ -38,7 +38,7 @@ public class DiagActivity extends Activity {
         root.setPadding(p, p * 2, p, p);
 
         TextView title = new TextView(this);
-        title.setText("TG EditBox crashed last time. Copy this report and send it to the developer.");
+        title.setText("Editrogram crashed last time. Copy this report and send it to the developer.");
         title.setTextColor(Color.parseColor("#F5F0F0"));
         title.setTextSize(13);
         root.addView(title);
@@ -64,7 +64,7 @@ public class DiagActivity extends Activity {
 
         copy.setOnClickListener(v -> {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            cm.setPrimaryClip(ClipData.newPlainText("TG EditBox crash", text));
+            cm.setPrimaryClip(ClipData.newPlainText("Editrogram crash", text));
             Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show();
         });
         go.setOnClickListener(v -> openSplash());

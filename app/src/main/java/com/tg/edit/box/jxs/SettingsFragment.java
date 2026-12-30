@@ -185,7 +185,7 @@ public class SettingsFragment extends Fragment {
             Uri u = Prefs.folderUri();
             String n = "Not chosen yet";
             if (u != null) { DocumentFile d = DocumentFile.fromTreeUri(ctx, u); if (d != null && d.getName() != null) n = d.getName(); }
-            name.setText("Saved folder: " + n + "   |   Default: Download/TG EditBox");
+            name.setText("Saved folder: " + n + "   |   Default: Download/Editrogram");
         });
     }
 
@@ -224,7 +224,7 @@ public class SettingsFragment extends Fragment {
     }
 
     private void stats() {
-        LinearLayout col = card("Your stats", "Everything you saved with TG EditBox");
+        LinearLayout col = card("Your stats", "Everything you saved with Editrogram");
         final TextView t = text("", R.style.T_Body);
         col.addView(t, lp(-2, -2, 8));
         refreshers.add(() -> {
@@ -296,7 +296,7 @@ public class SettingsFragment extends Fragment {
     }
 
     private void about() {
-        TextView t = text("TG EditBox 1.0.1", R.style.T_Small);
+        TextView t = text("Editrogram 1.0.2", R.style.T_Small);
         t.setGravity(Gravity.CENTER);
         root.addView(t, lp(-1, -2, 16));
     }

@@ -40,6 +40,7 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.VH> {
             if (!q.isEmpty() && !name(c).toLowerCase().contains(q)) continue;
             if (matches(c)) shown.add(c);
         }
+        if (Prefs.bool("az", false)) Collections.sort(shown, (a, b) -> name(a).compareToIgnoreCase(name(b)));
         Collections.sort(shown, (a, b) -> Boolean.compare(isPinned(b), isPinned(a)));
         last = -1;
         notifyDataSetChanged();
@@ -92,9 +93,11 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.VH> {
         final TdApi.Chat c = shown.get(pos);
         boolean saved = c.type instanceof TdApi.ChatTypePrivate;
         h.title.setText(name(c));
-        h.sub.setText(subtitle(c));
+        h.sub.setText((c.unreadCount > 0 ? c.unreadCount + " new  \u2022  " : "") + subtitle(c));
         h.pin.setVisibility(isPinned(c) ? View.VISIBLE : View.GONE);
         h.avatar.setTag(c.id);
+        h.avatar.setImageTintList(null);
+        Glide.with(h.avatar).clear(h.avatar);
         h.avatar.setImageResource(R.drawable.ic_chats);
         h.avatar.setPadding(UI.dp(h.avatar.getContext(), 11), UI.dp(h.avatar.getContext(), 11), UI.dp(h.avatar.getContext(), 11), UI.dp(h.avatar.getContext(), 11));
         h.avatar.setColorFilter(UI.attr(h.itemView.getContext(), R.attr.appDim));

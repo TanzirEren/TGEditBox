@@ -16,7 +16,7 @@ public class DownloadHelper {
         "Pick a folder the first time, then reuse it silently.",
         "Every download asks: use saved folder or choose another.",
         "Every download opens the folder picker.",
-        "Always saves to Download/TG EditBox, never asks."};
+        "Always saves to Download/Editrogram, never asks."};
 
     public static void download(BaseActivity a, Asset it) { downloadMany(a, Collections.singletonList(it)); }
 

@@ -78,20 +78,22 @@ public class NeuLayout extends FrameLayout {
         c.translate(0, depth * 0.8f);
         c.drawPath(path, p);
         c.restore();
-        // glass body
+        // thick glossy slab: coloured body, top highlight, bevel
         p.reset(); p.setAntiAlias(true);
-        int fill = strong ? ((base & 0x00FFFFFF) | (light ? 0xE6000000 : 0xD2000000)) : (light ? 0x80FFFFFF : 0x24FFFFFF);
-        p.setColor(fill);
+        int top = light ? (strong ? 0xF5FFFFFF : 0xD9FFFFFF) : (strong ? 0xEE3A3436 : 0x38FFFFFF);
+        int bottom = light ? (strong ? 0xEBE9E8F6 : 0x8CECEBF8) : (strong ? 0xEE161214 : 0x12FFFFFF);
+        p.setShader(new LinearGradient(0, r.top, 0, r.bottom, top, bottom, Shader.TileMode.CLAMP));
         c.drawPath(path, p);
-        if (active) { p.setColor((accent & 0x00FFFFFF) | 0x66000000); c.drawPath(path, p); }
-        p.setShader(hi);
-        c.drawPath(path, p);
-        // bright rim
-        p.reset(); p.setAntiAlias(true);
+        p.setShader(null);
+        if (active) { p.setColor(accent); c.drawPath(path, p); }
+        c.save(); c.clipPath(path);
+        float gh = Math.min(r.height() * 0.5f, radius * 1.6f);
+        p.setShader(new LinearGradient(0, r.top, 0, r.top + gh, light || active ? 0x66FFFFFF : 0x24FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+        c.drawRect(r.left, r.top, r.right, r.top + gh, p);
+        c.restore();
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(Math.max(1f, getResources().getDisplayMetrics().density * 1.1f));
-        p.setShader(active ? null : edge);
-        if (active) p.setColor(accent);
+        p.setStrokeWidth(getResources().getDisplayMetrics().density * 1.3f);
+        p.setShader(new LinearGradient(0, r.top, 0, r.bottom, light ? 0xFFFFFFFF : 0x80FFFFFF, light ? 0x30606090 : 0x22000000, Shader.TileMode.CLAMP));
         c.drawPath(path, p);
     }
 

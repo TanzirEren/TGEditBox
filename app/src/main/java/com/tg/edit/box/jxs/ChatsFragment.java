@@ -58,24 +58,38 @@ public class ChatsFragment extends Fragment {
         }
         updateChips();
 
+        this.progress = progress;
+        count.setOnClickListener(x -> { Prefs.setBool("az", !Prefs.bool("az", false)); adapter.rebuild(); refreshInfo(); });
+        int hr = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        ((TextView) v.findViewById(R.id.hello)).setText(hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening");
+        stats = v.findViewById(R.id.stats);
+        v.findViewById(R.id.heading).setOnClickListener(x -> rv.smoothScrollToPosition(0));
+        return v;
+    }
+
+    private View progress;
+    private TextView stats;
+    private final Runnable reload = this::load;
+    private final java.util.function.LongConsumer sync = id -> {
+        View v = getView(); if (v != null) { v.removeCallbacks(reload); v.postDelayed(reload, 1500); }
+    };
+    private void load() {
         TdManager.get().loadChats(list -> {
             if (!isAdded()) return;
             progress.setVisibility(View.GONE);
             adapter.setData(list);
             refreshInfo();
-            TdManager.get().loadMeta(list, () -> {
-                if (!isAdded()) return;
-                adapter.rebuild();
-                refreshInfo();
-            });
+            TdManager.get().loadMeta(list, () -> { if (isAdded()) { adapter.rebuild(); refreshInfo(); } });
         });
-        return v;
     }
+    @Override public void onStart() { super.onStart(); TdManager.get().sync.add(sync); load(); }
+    @Override public void onStop() { TdManager.get().sync.remove(sync); if (getView() != null) getView().removeCallbacks(reload); super.onStop(); }
 
     private void updateChips() { for (int k = 0; k < chips.size(); k++) UI.chipActive(chips.get(k), k == filter); }
 
     private void refreshInfo() {
-        count.setText(adapter.count() + (adapter.count() == 1 ? " chat" : " chats"));
+        count.setText(adapter.count() + (adapter.count() == 1 ? " chat" : " chats") + (Prefs.bool("az", false) ? "  \u2022  A-Z \u2195" : "  \u2022  Recent \u2195"));
+        stats.setText(Prefs.done().size() + " files saved   \u2022   " + android.os.Environment.getExternalStorageDirectory().getUsableSpace() / 1073741824L + " GB free");
         empty.setVisibility(adapter.count() == 0 ? View.VISIBLE : View.GONE);
     }
 
